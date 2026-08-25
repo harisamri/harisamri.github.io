@@ -1,0 +1,3521 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Degree-Haris</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       ROOT
+    ===================================================== */
+
+    :root {
+      --bg: #f4f0e8;
+      --text: #151515;
+      --muted: #77736b;
+      --line: #d8d3c8;
+
+      --lime: #c7ff38;
+      --orange: #ff6933;
+      --blue: #5b8cff;
+      --pink: #ff5c8a;
+      --cyan: #39e7d0;
+
+      --black: #111;
+    }
+
+
+    /* =====================================================
+       RESET
+    ===================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =====================================================
+       NAV
+    ===================================================== */
+
+    .education-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+
+      padding: 22px 5vw;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      z-index: 100;
+
+      background: rgba(244, 240, 232, 0.82);
+      backdrop-filter: blur(14px);
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    .back:hover {
+      color: var(--orange);
+      transform: translateX(-5px);
+    }
+
+    .nav-label {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+
+    /* =====================================================
+       CUSTOM CURSOR
+    ===================================================== */
+
+    .cursor {
+      position: fixed;
+
+      width: 18px;
+      height: 18px;
+
+      border: 1px solid var(--black);
+      border-radius: 50%;
+
+      pointer-events: none;
+
+      z-index: 10000;
+
+      transform: translate(-50%, -50%);
+
+      transition:
+        width 0.2s ease,
+        height 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .cursor.active {
+      width: 55px;
+      height: 55px;
+
+      background: var(--lime);
+
+      mix-blend-mode: multiply;
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .edu-hero {
+      min-height: 100vh;
+
+      padding: 170px 5vw 100px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-number {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+
+      margin-bottom: 30px;
+    }
+
+    .edu-hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: clamp(70px, 12vw, 180px);
+
+      line-height: 0.78;
+
+      letter-spacing: -10px;
+
+      max-width: 1200px;
+
+      animation: heroReveal 1s ease both;
+    }
+
+    .edu-hero h1 span {
+      color: transparent;
+      -webkit-text-stroke: 2px #111;
+    }
+
+    .edu-meta {
+      display: flex;
+
+      gap: 40px;
+
+      margin-top: 60px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 11px;
+
+      color: var(--muted);
+    }
+
+    .edu-meta strong {
+      color: var(--text);
+    }
+
+    @keyframes heroReveal {
+
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+
+    /* =====================================================
+       HERO IMAGE
+    ===================================================== */
+
+    .campus-hero {
+      margin-top: 80px;
+
+      width: 100%;
+      height: 500px;
+
+      overflow: hidden;
+
+      border: 1px solid #111;
+
+      position: relative;
+
+      background: #ddd;
+
+      box-shadow: 12px 12px 0 #111;
+    }
+
+    .campus-hero img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition:
+        transform 1s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .campus-hero:hover img {
+      transform: scale(1.06);
+    }
+
+    .image-label {
+      position: absolute;
+
+      bottom: 20px;
+      left: 20px;
+
+      background: var(--lime);
+
+      border: 1px solid #111;
+
+      padding: 10px 15px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      box-shadow: 5px 5px 0 #111;
+
+      transition: 0.4s ease;
+    }
+
+    .campus-hero:hover .image-label {
+      transform:
+        translate(5px, -5px) rotate(-2deg);
+    }
+
+
+    /* =====================================================
+       GENERAL
+    ===================================================== */
+
+    .edu-section {
+      padding: 130px 5vw;
+    }
+
+    .edu-container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      font-family: "DM Mono", monospace;
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+      margin-bottom: 35px;
+    }
+
+    .big-heading {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: clamp(45px, 7vw, 90px);
+
+      line-height: 0.9;
+
+      letter-spacing: -5px;
+
+      margin-bottom: 50px;
+    }
+
+
+    /* =====================================================
+       01 / THE PLACE
+       SAME STYLE AS WHAT I LEARNED
+    ===================================================== */
+
+    .place-section {
+      position: relative;
+
+      background: #0b0b0b;
+
+      color: #f4f0e8;
+
+      overflow: hidden;
+    }
+
+
+    /* BACKGROUND GRID */
+
+    .place-section::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px),
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px);
+
+      background-size: 60px 60px;
+
+      pointer-events: none;
+
+      mask-image:
+        linear-gradient(to bottom,
+          transparent,
+          black 12%,
+          black 88%,
+          transparent);
+    }
+
+
+    /* GIANT BACKGROUND TEXT */
+
+    .place-section::after {
+      content: "PLACE";
+
+      position: absolute;
+
+      top: 60px;
+      right: -40px;
+
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: clamp(120px,
+          18vw,
+          280px);
+
+      font-weight: 700;
+
+      line-height: 0.8;
+
+      letter-spacing: -15px;
+
+      color: transparent;
+
+      -webkit-text-stroke:
+        1px rgba(255, 255, 255, 0.07);
+
+      pointer-events: none;
+
+      white-space: nowrap;
+    }
+
+
+    /* CONTENT ABOVE BACKGROUND */
+
+    .place-section .edu-container {
+      position: relative;
+
+      z-index: 2;
+    }
+
+
+    /* LABEL */
+
+    .place-section .section-label {
+      color: var(--lime);
+
+      letter-spacing: 2px;
+    }
+
+
+    /* HEADING */
+
+    .place-section .big-heading {
+      color: #f4f0e8;
+
+      position: relative;
+
+      z-index: 3;
+    }
+
+    .place-section .big-heading::after {
+      content: "";
+
+      display: block;
+
+      width: 80px;
+      height: 8px;
+
+      background: var(--lime);
+
+      margin-top: 30px;
+
+      transform: skewX(-25deg);
+    }
+
+
+    /* PLACE WRAPPER */
+
+    .place-wrapper {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 100px;
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+
+      align-items: center;
+    }
+
+
+    /* LEFT INTRO */
+
+    .place-intro {
+      font-size: 22px;
+
+      line-height: 1.5;
+
+      max-width: 430px;
+
+      color: #f4f0e8;
+    }
+
+    .place-intro::before {
+      content: "CAMPUS / LOCATION";
+
+      display: block;
+
+      margin-bottom: 20px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      letter-spacing: 2px;
+
+      color:
+        rgba(244, 240, 232, 0.45);
+    }
+
+    .place-intro strong {
+      background: var(--lime);
+
+      padding: 0 6px;
+
+      color: #111;
+
+      box-decoration-break: clone;
+
+      -webkit-box-decoration-break: clone;
+    }
+
+    .place-location {
+      display: inline-block;
+
+      margin-top: 25px;
+
+      background: var(--lime);
+
+      color: #111;
+
+      border: 1px solid #111;
+
+      padding: 10px 15px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      box-shadow: 5px 5px 0 #000;
+    }
+
+
+    /* RIGHT MAP */
+
+    .place-map {
+      width: 100%;
+
+      height: 350px;
+
+      border:
+        2px solid #f4f0e8;
+
+      overflow: hidden;
+
+      background: #151515;
+
+      box-shadow:
+        10px 10px 0 var(--lime);
+
+      position: relative;
+    }
+
+    .place-map iframe {
+      width: 100%;
+      height: 100%;
+
+      border: 0;
+
+      filter:
+        saturate(1.25) contrast(1.05);
+    }
+
+    .place-map-label {
+      position: absolute;
+
+      left: 15px;
+      bottom: 15px;
+
+      z-index: 5;
+
+      background: var(--lime);
+
+      color: #111;
+
+      padding: 9px 13px;
+
+      border: 1px solid #111;
+
+      box-shadow: 5px 5px 0 #111;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* =====================================================
+       02 / THE DEGREE
+       KEEP ORIGINAL
+    ===================================================== */
+
+    .degree-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      border-top:
+        1px solid var(--line);
+
+      border-left:
+        1px solid var(--line);
+    }
+
+    .degree-card {
+      padding: 35px;
+
+      border-right:
+        1px solid var(--line);
+
+      border-bottom:
+        1px solid var(--line);
+
+      transition:
+        0.4s cubic-bezier(.2,
+          .8,
+          .2,
+          1);
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+    .degree-card::before {
+      content: "";
+
+      position: absolute;
+
+      width: 80px;
+      height: 80px;
+
+      background: var(--lime);
+
+      border-radius: 50%;
+
+      top: -40px;
+      right: -40px;
+
+      transition: 0.5s ease;
+
+      z-index: 0;
+    }
+
+    .degree-card>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .degree-card:hover {
+      transform: translateY(-8px);
+
+      background: white;
+
+      box-shadow:
+        8px 8px 0 #111;
+    }
+
+    .degree-card:hover::before {
+      width: 180px;
+      height: 180px;
+
+      top: -70px;
+      right: -70px;
+    }
+
+    .degree-card small {
+      display: block;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+      margin-bottom: 15px;
+    }
+
+    .degree-card h3 {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: 25px;
+    }
+
+
+    /* =====================================================
+       03 / WHAT I LEARNED
+    ===================================================== */
+
+    .learned-section {
+      position: relative;
+
+      background: #0b0b0b;
+
+      color: #f4f0e8;
+
+      overflow: hidden;
+    }
+
+    .learned-section::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px),
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px);
+
+      background-size: 60px 60px;
+
+      pointer-events: none;
+
+      mask-image:
+        linear-gradient(to bottom,
+          transparent,
+          black 12%,
+          black 88%,
+          transparent);
+    }
+
+    .learned-section::after {
+      content: "LEARN";
+
+      position: absolute;
+
+      top: 60px;
+      right: -40px;
+
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(120px, 18vw, 280px);
+
+      font-weight: 700;
+
+      line-height: 0.8;
+
+      letter-spacing: -15px;
+
+      color: transparent;
+
+      -webkit-text-stroke:
+        1px rgba(255, 255, 255, 0.07);
+
+      pointer-events: none;
+
+      white-space: nowrap;
+    }
+
+    .learned-section .edu-container {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .learned-section .section-label {
+      color: var(--lime);
+
+      letter-spacing: 2px;
+    }
+
+    .learned-section .big-heading {
+      color: #f4f0e8;
+
+      position: relative;
+
+      z-index: 3;
+    }
+
+    .learned-section .big-heading::after {
+      content: "";
+
+      display: block;
+
+      width: 80px;
+      height: 8px;
+
+      background: var(--lime);
+
+      margin-top: 30px;
+
+      transform: skewX(-25deg);
+    }
+
+    .learned-wrapper {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 100px;
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+
+      align-items: center;
+    }
+
+    .learned-intro {
+      font-size: 22px;
+
+      line-height: 1.5;
+
+      max-width: 430px;
+
+      color: #f4f0e8;
+    }
+
+    .learned-intro strong {
+      background: var(--lime);
+
+      padding: 0 6px;
+
+      color: #111;
+
+      box-decoration-break: clone;
+
+      -webkit-box-decoration-break: clone;
+    }
+
+    .learned-intro::before {
+      content: "KNOWLEDGE / STACK";
+
+      display: block;
+
+      margin-bottom: 20px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      letter-spacing: 2px;
+
+      color:
+        rgba(244, 240, 232, 0.45);
+    }
+
+    .learned-list {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+
+      justify-content: center;
+
+      align-content: flex-start;
+    }
+
+    .learned-item {
+      position: relative;
+
+      padding: 13px 17px;
+
+      border: 1px solid #111;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 11px;
+
+      overflow: hidden;
+
+      background: var(--lime);
+
+      color: #111;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.35s cubic-bezier(.2,
+          .8,
+          .2,
+          1),
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+    }
+
+    .learned-item:nth-child(2n) {
+      background: var(--orange);
+    }
+
+    .learned-item:nth-child(3n) {
+      background: var(--cyan);
+    }
+
+    .learned-item:nth-child(4n) {
+      background: var(--pink);
+    }
+
+    .learned-item:nth-child(5n) {
+      background: var(--blue);
+
+      color: white;
+    }
+
+    .learned-item::after {
+      content: "";
+
+      position: absolute;
+
+      width: 8px;
+      height: 8px;
+
+      background: #111;
+
+      right: 6px;
+      top: 6px;
+
+      border-radius: 50%;
+
+      transition:
+        transform 0.4s ease,
+        background 0.4s ease;
+    }
+
+    .learned-item::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: -120%;
+
+      width: 80%;
+      height: 100%;
+
+      background:
+        linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.45),
+          transparent);
+
+      transform: skewX(-20deg);
+
+      transition: left 0.6s ease;
+
+      pointer-events: none;
+    }
+
+    .learned-item:hover {
+      transform:
+        translateY(-9px) rotate(-3deg) scale(1.06);
+
+      box-shadow:
+        6px 6px 0 #000,
+        0 12px 25px rgba(0, 0, 0, 0.35);
+
+      z-index: 5;
+
+      filter: saturate(1.2);
+    }
+
+    .learned-item:hover::after {
+      transform: scale(1.8);
+
+      background: white;
+    }
+
+    .learned-item:hover::before {
+      left: 130%;
+    }
+
+    .learned-item:nth-child(2) {
+      transform: rotate(1deg);
+    }
+
+    .learned-item:nth-child(3) {
+      transform: rotate(-1deg);
+    }
+
+    .learned-item:nth-child(4) {
+      transform: rotate(1deg);
+    }
+
+    .learned-item:nth-child(5) {
+      transform: rotate(-1.5deg);
+    }
+
+    .learned-item:nth-child(6) {
+      transform: rotate(1deg);
+    }
+
+    .learned-item:nth-child(7) {
+      transform: rotate(-1deg);
+    }
+
+    .learned-item:nth-child(2):hover,
+    .learned-item:nth-child(3):hover,
+    .learned-item:nth-child(4):hover,
+    .learned-item:nth-child(5):hover,
+    .learned-item:nth-child(6):hover,
+    .learned-item:nth-child(7):hover {
+      transform:
+        translateY(-9px) rotate(0deg) scale(1.06);
+    }
+
+    .learned-footer {
+      display: flex;
+
+      justify-content: space-between;
+      align-items: center;
+
+      margin-top: 40px;
+
+      padding-top: 20px;
+
+      border-top:
+        1px solid rgba(255, 255, 255, 0.12);
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      color:
+        rgba(255, 255, 255, 0.45);
+    }
+
+    .learned-footer strong {
+      color: var(--lime);
+    }
+
+
+    /* =====================================================
+       TIMELINE / PROJECT
+    ===================================================== */
+
+    .study-timeline {
+      border-top:
+        1px solid var(--line);
+    }
+
+    .study-year {
+      display: grid;
+
+      grid-template-columns:
+        150px 1fr;
+
+      padding: 30px 0;
+
+      border-bottom:
+        1px solid var(--line);
+
+      transition: 0.35s ease;
+    }
+
+    .study-year:hover {
+      padding-left: 15px;
+
+      background:
+        rgba(199, 255, 56, 0.12);
+    }
+
+    .study-year-number {
+      font-family: "DM Mono", monospace;
+
+      color: var(--muted);
+    }
+
+    .study-year h3 {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: 30px;
+
+      margin-bottom: 8px;
+    }
+
+    .study-year p {
+      color: var(--muted);
+
+      line-height: 1.6;
+    }
+
+    .project-item {
+      cursor: pointer;
+
+      position: relative;
+    }
+
+    .project-item h3 {
+      transition: 0.3s ease;
+    }
+
+    .project-item:hover h3 {
+      color: var(--orange);
+    }
+
+    .project-arrow {
+      display: inline-block;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 18px;
+
+      margin-left: 8px;
+
+      transition: 0.3s ease;
+    }
+
+    .project-status {
+      display: inline-block;
+
+      margin-left: 12px;
+
+      padding: 4px 10px;
+
+      background: var(--orange);
+
+      color: white;
+
+      border-radius: 20px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      letter-spacing: 0.5px;
+
+      vertical-align: middle;
+
+      transition: 0.3s ease;
+    }
+
+    .project-item:hover .project-status {
+      background: var(--lime);
+
+      color: var(--black);
+    }
+
+    .project-item:hover .project-arrow {
+      transform:
+        translate(5px, -5px);
+    }
+
+    .click-hint {
+      display: inline-block;
+
+      margin-top: 15px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      color: var(--muted);
+
+      letter-spacing: 1px;
+
+      transition: 0.3s ease;
+    }
+
+    .project-item:hover .click-hint {
+      color: var(--orange);
+    }
+
+
+    /* =====================================================
+       PROJECT MODAL
+    ===================================================== */
+
+    .project-modal {
+      position: fixed;
+
+      inset: 0;
+
+      background:
+        rgba(0, 0, 0, 0.75);
+
+      backdrop-filter: blur(10px);
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 30px;
+
+      z-index: 999;
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition: 0.35s ease;
+    }
+
+    .project-modal.active {
+      opacity: 1;
+
+      visibility: visible;
+    }
+
+    .modal-content {
+      position: relative;
+
+      width: min(750px, 100%);
+
+      max-height: 90vh;
+
+      overflow-y: auto;
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      border: 2px solid #111;
+
+      box-shadow:
+        14px 14px 0 #111;
+
+      padding: 50px;
+
+      transform:
+        translateY(30px) scale(0.96);
+
+      transition:
+        0.4s cubic-bezier(.2,
+          .8,
+          .2,
+          1);
+    }
+
+    .project-modal.active .modal-content {
+      transform:
+        translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+
+      top: 20px;
+      right: 20px;
+
+      width: 42px;
+      height: 42px;
+
+      border: 2px solid #111;
+
+      background: var(--lime);
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 18px;
+
+      cursor: pointer;
+
+      transition: 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: #111;
+
+      color: var(--lime);
+
+      transform: rotate(5deg);
+
+      box-shadow:
+        5px 5px 0 var(--orange);
+    }
+
+    .modal-label {
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+      letter-spacing: 2px;
+
+      margin-bottom: 15px;
+    }
+
+    .modal-content h2 {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(40px, 6vw, 70px);
+
+      line-height: 0.9;
+
+      letter-spacing: -4px;
+
+      margin-bottom: 30px;
+    }
+
+    .modal-description {
+      color: var(--muted);
+
+      line-height: 1.7;
+
+      margin-bottom: 35px;
+    }
+
+    .modal-info {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      border-top:
+        1px solid var(--line);
+
+      border-left:
+        1px solid var(--line);
+    }
+
+    .modal-info-item {
+      padding: 20px;
+
+      border-right:
+        1px solid var(--line);
+
+      border-bottom:
+        1px solid var(--line);
+    }
+
+    .modal-info-item small {
+      display: block;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      color: var(--muted);
+
+      margin-bottom: 8px;
+    }
+
+    .modal-info-item strong {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size: 18px;
+    }
+
+    .modal-tech {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      margin-top: 30px;
+    }
+
+    .modal-progress-bar {
+      width: 100%;
+
+      height: 10px;
+
+      background: var(--line);
+
+      border: 1px solid #111;
+
+      overflow: hidden;
+    }
+
+    .modal-progress-fill {
+      height: 100%;
+
+      background: var(--orange);
+
+      transition:
+        width 0.6s ease;
+    }
+
+    .modal-progress-text {
+      display: block;
+
+      margin-top: 8px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      color: var(--muted);
+    }
+
+    .modal-tech span {
+      padding: 9px 12px;
+
+      background: var(--lime);
+
+      border: 1px solid #111;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      box-shadow:
+        3px 3px 0 #111;
+    }
+
+    .modal-tech span:nth-child(2n) {
+      background: var(--orange);
+    }
+
+    .modal-tech span:nth-child(3n) {
+      background: var(--cyan);
+    }
+
+
+    /* =====================================================
+       MEMORIES
+    ===================================================== */
+
+    .memories-section {
+      background: #090909;
+
+      color: #f4f0e8;
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+    .memories-section::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px),
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px);
+
+      background-size: 60px 60px;
+
+      mask-image:
+        linear-gradient(to bottom,
+          transparent,
+          black 15%,
+          black 85%,
+          transparent);
+
+      pointer-events: none;
+
+      animation:
+        gridMove 12s linear infinite;
+    }
+
+    @keyframes gridMove {
+
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 60px 60px;
+      }
+
+    }
+
+    .memories-section::after {
+      content: "MEMORIES";
+
+      position: absolute;
+
+      top: 60px;
+      right: -80px;
+
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(100px, 18vw, 280px);
+
+      font-weight: 700;
+
+      letter-spacing: -15px;
+
+      color: transparent;
+
+      -webkit-text-stroke:
+        1px rgba(255, 255, 255, 0.08);
+
+      pointer-events: none;
+
+      white-space: nowrap;
+
+      animation:
+        giantText 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes giantText {
+
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-35px);
+      }
+
+    }
+
+    .memories-section .edu-container {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .memories-section .section-label {
+      color: var(--lime);
+
+      letter-spacing: 2px;
+    }
+
+    .memories-section .big-heading {
+      color: #f4f0e8;
+    }
+
+    .memories-section .big-heading::after {
+      content: "";
+
+      display: block;
+
+      width: 80px;
+      height: 8px;
+
+      background: var(--lime);
+
+      margin-top: 30px;
+
+      transform: skewX(-25deg);
+    }
+
+
+    /* ALBUM */
+
+    .memories {
+      display: grid;
+
+      grid-template-columns:
+        1.4fr 0.8fr 0.8fr;
+
+      grid-auto-rows: 260px;
+
+      gap: 18px;
+
+      margin-top: 70px;
+    }
+
+    .memory {
+      position: relative;
+
+      overflow: visible;
+
+      border:
+        1px solid rgba(255,
+          255,
+          255,
+          0.25);
+
+      background: #151515;
+
+      cursor: pointer;
+
+      isolation: isolate;
+
+      transition:
+        transform 0.5s cubic-bezier(.2,
+          .8,
+          .2,
+          1),
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    .memory:first-child {
+      grid-row: span 2;
+    }
+
+    .memory::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(135deg,
+          rgba(199, 255, 56, 0.22),
+          transparent 40%);
+
+      opacity: 0;
+
+      transition:
+        opacity 0.5s ease;
+
+      z-index: 2;
+
+      pointer-events: none;
+    }
+
+    .memory::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      right: 0;
+
+      top: -100%;
+
+      height: 100%;
+
+      background:
+        linear-gradient(to bottom,
+          transparent,
+          rgba(199, 255, 56, 0.2),
+          transparent);
+
+      z-index: 5;
+
+      pointer-events: none;
+
+      transition:
+        top 0.7s ease;
+    }
+
+    .memory img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      filter:
+        grayscale(0%) contrast(1.05) saturate(1.1);
+
+      transform: scale(1.01);
+
+      transition:
+        transform 0.8s cubic-bezier(.2,
+          .8,
+          .2,
+          1),
+        filter 0.6s ease;
+    }
+
+    .memory-number {
+      position: absolute;
+
+      top: 15px;
+      right: 15px;
+
+      z-index: 10;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      color: white;
+
+      background: #111;
+
+      border:
+        1px solid rgba(255,
+          255,
+          255,
+          0.4);
+
+      padding: 7px 9px;
+
+      transition: 0.4s ease;
+    }
+
+    .memory span {
+      position: absolute;
+
+      left: 15px;
+      bottom: 15px;
+
+      z-index: 10;
+
+      background: var(--lime);
+
+      color: #111;
+
+      padding: 9px 13px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      letter-spacing: 1px;
+
+      border: 1px solid #111;
+
+      box-shadow:
+        5px 5px 0 #111;
+
+      transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        color 0.4s ease;
+    }
+
+    .memory-caption {
+      position: absolute;
+
+      left: 15px;
+      top: 15px;
+
+      z-index: 10;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      color:
+        rgba(255, 255, 255, 0.85);
+
+      letter-spacing: 1px;
+
+      opacity: 0;
+
+      transform: translateY(10px);
+
+      transition: 0.4s ease;
+    }
+
+    .memory:hover {
+      transform:
+        translateY(-12px) rotate(-1deg) scale(1.025);
+
+      border-color: var(--lime);
+
+      box-shadow:
+        0 0 0 1px var(--lime),
+        15px 20px 0 rgba(199, 255, 56, 0.12),
+        0 25px 70px rgba(0, 0, 0, 0.7);
+
+      z-index: 20;
+    }
+
+    .memory:hover img {
+      transform: scale(1.14);
+
+      filter:
+        grayscale(0%) contrast(1.08) saturate(1.2);
+    }
+
+    .memory:hover::before {
+      opacity: 1;
+    }
+
+    .memory:hover::after {
+      top: 100%;
+    }
+
+    .memory:hover .memory-number {
+      background: var(--lime);
+
+      color: #111;
+
+      border-color: #111;
+
+      transform: rotate(4deg);
+    }
+
+    .memory:hover span {
+      transform:
+        translateY(-5px) rotate(-2deg);
+
+      background: #fff;
+
+      color: #111;
+    }
+
+    .memory:hover .memory-caption {
+      opacity: 1;
+
+      transform: translateY(0);
+    }
+
+    .memory:nth-child(2) {
+      transform: rotate(1deg);
+    }
+
+    .memory:nth-child(3) {
+      transform: rotate(-1deg);
+    }
+
+    .memory:nth-child(4) {
+      transform: rotate(1deg);
+    }
+
+    .memory:nth-child(2):hover,
+    .memory:nth-child(3):hover,
+    .memory:nth-child(4):hover {
+      transform:
+        translateY(-12px) rotate(0deg) scale(1.025);
+    }
+
+    .memory-footer {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-top: 30px;
+
+      padding-top: 20px;
+
+      border-top:
+        1px solid rgba(255,
+          255,
+          255,
+          0.15);
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      color:
+        rgba(255, 255, 255, 0.45);
+    }
+
+    .memory-footer strong {
+      color: var(--lime);
+    }
+
+
+    /* =====================================================
+       END
+    ===================================================== */
+
+    .edu-end {
+      min-height: 70vh;
+
+      background: var(--lime);
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      align-items: center;
+
+      text-align: center;
+
+      padding: 80px 20px;
+    }
+
+    .edu-end h2 {
+      font-family: "Space Grotesk", sans-serif;
+
+      font-size:
+        clamp(60px, 12vw, 170px);
+
+      line-height: 0.8;
+
+      letter-spacing: -8px;
+    }
+
+    .edu-end p {
+      margin-top: 40px;
+
+      max-width: 500px;
+
+      line-height: 1.6;
+    }
+
+    .edu-end a {
+      margin-top: 35px;
+
+      padding: 15px 25px;
+
+      border: 2px solid #111;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 11px;
+
+      transition: 0.3s;
+    }
+
+    .edu-end a:hover {
+      background: #111;
+
+      color: var(--lime);
+
+      transform:
+        translateY(-5px);
+
+      box-shadow:
+        7px 7px 0 rgba(0, 0, 0, 0.3);
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 800px) {
+
+      .edu-hero {
+        padding:
+          140px 20px 70px;
+      }
+
+      .edu-hero h1 {
+        font-size: 20vw;
+
+        letter-spacing: -5px;
+      }
+
+      .edu-meta {
+        flex-direction: column;
+
+        gap: 15px;
+      }
+
+      .campus-hero {
+        height: 300px;
+      }
+
+      .edu-section {
+        padding: 90px 20px;
+      }
+
+
+      /* PLACE */
+
+      .place-section::after {
+        font-size: 90px;
+
+        right: -20px;
+
+        top: 90px;
+      }
+
+      .place-wrapper {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+      }
+
+      .place-intro {
+        font-size: 20px;
+
+        max-width: 100%;
+      }
+
+      .place-map {
+        height: 300px;
+
+        box-shadow:
+          7px 7px 0 var(--lime);
+      }
+
+
+      /* DEGREE */
+
+      .degree-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+      /* LEARNED */
+
+      .learned-section::after {
+        font-size: 90px;
+
+        right: -20px;
+
+        top: 90px;
+      }
+
+      .learned-wrapper {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+      }
+
+      .learned-intro {
+        font-size: 20px;
+
+        max-width: 100%;
+      }
+
+      .learned-list {
+        justify-content: flex-start;
+
+        gap: 8px;
+      }
+
+      .learned-item {
+        padding:
+          12px 14px;
+
+        font-size: 10px;
+      }
+
+
+      /* PROJECT */
+
+      .study-year {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+      }
+
+
+      /* MEMORIES */
+
+      .memories-section::after {
+        font-size: 80px;
+
+        right: -30px;
+
+        top: 100px;
+      }
+
+      .memories {
+        grid-template-columns:
+          1fr 1fr;
+
+        grid-auto-rows: 200px;
+
+        gap: 12px;
+
+        margin-top: 50px;
+      }
+
+      .memory:first-child {
+        grid-column: span 2;
+
+        grid-row: span 1;
+      }
+
+      .memory:hover {
+        transform:
+          translateY(-6px) scale(1.015);
+      }
+
+      .memory span {
+        left: 10px;
+
+        bottom: 10px;
+
+        font-size: 8px;
+      }
+
+      .memory-number {
+        top: 10px;
+
+        right: 10px;
+      }
+
+      .memory-footer {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+      }
+
+      .edu-end h2 {
+        font-size: 20vw;
+
+        letter-spacing: -4px;
+      }
+
+    }
+
+
+    /* =====================================================
+       SMALL MOBILE
+    ===================================================== */
+
+    @media (max-width: 500px) {
+
+      .cursor {
+        display: none;
+      }
+
+
+      /* PLACE */
+
+      .place-section::after {
+        font-size: 70px;
+
+        top: 120px;
+
+        right: -15px;
+      }
+
+      .place-wrapper {
+        gap: 40px;
+      }
+
+      .place-intro {
+        font-size: 19px;
+      }
+
+      .place-map {
+        height: 260px;
+      }
+
+
+      /* LEARNED */
+
+      .learned-section::after {
+        font-size: 70px;
+
+        top: 120px;
+
+        right: -15px;
+      }
+
+      .learned-wrapper {
+        gap: 40px;
+      }
+
+      .learned-list {
+        gap: 8px;
+      }
+
+      .learned-item {
+        padding:
+          11px 13px;
+
+        font-size: 9px;
+      }
+
+      .learned-item:nth-child(n) {
+        transform: none;
+      }
+
+      .learned-item:nth-child(n):hover {
+        transform:
+          translateY(-6px) scale(1.04);
+      }
+
+
+      /* MEMORIES */
+
+      .memories {
+        grid-template-columns: 1fr;
+
+        grid-auto-rows: 250px;
+      }
+
+      .memory:first-child {
+        grid-column: auto;
+      }
+
+      .memory:nth-child(n) {
+        transform: none;
+      }
+
+      .memory:nth-child(n):hover {
+        transform:
+          translateY(-6px) scale(1.01);
+      }
+
+
+      /* MODAL */
+
+      .modal-content {
+        padding: 35px 25px;
+      }
+
+      .modal-info {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    /* =====================================================
+   SEE MORE PROJECTS
+===================================================== */
+
+    .see-more-projects {
+      margin-top: 45px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .see-more-projects a {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+
+      padding: 15px 20px;
+
+      border: 1px solid #111;
+      background: var(--lime);
+
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+
+      box-shadow: 5px 5px 0 #111;
+
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .see-more-projects a strong {
+      font-size: 18px;
+      line-height: 1;
+
+      transition: transform 0.3s ease;
+    }
+
+    .see-more-projects a:hover {
+      background: var(--orange);
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 #111;
+    }
+
+    .see-more-projects a:hover strong {
+      transform: translate(5px, -5px);
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =====================================================
+       CUSTOM CURSOR
+  ===================================================== -->
+
+  <div class="cursor"></div>
+
+
+  <!-- =====================================================
+       NAV
+  ===================================================== -->
+
+  <nav class="education-nav">
+
+    <a href="index.html" class="back">
+      ← Back to portfolio
+    </a>
+
+    <span class="nav-label">
+      HARIS / EDUCATION
+    </span>
+
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ===================================================== -->
+
+  <section class="edu-hero">
+
+    <div class="edu-number">
+      EDUCATION / 01
+    </div>
+
+
+    <h1>
+
+      BACHELOR
+
+      <br>
+
+      <span>OF COMPUTER</span>
+
+      <br>
+
+      SCIENCE.
+
+    </h1>
+
+
+    <div class="edu-meta">
+
+      <span>
+        <strong>UiTM</strong>
+        · 2024 — 2026
+      </span>
+
+      <span>
+        CDCS230
+      </span>
+
+      <span>
+        COMPUTER SCIENCE
+      </span>
+
+    </div>
+
+
+    <div class="campus-hero">
+
+      <img src="UITM.jpg" alt="UiTM Kuala Terengganu">
+
+      <span class="image-label">
+        UiTM KUALA TERENGGANU
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       01 / THE PLACE
+       NOW SAME STYLE AS WHAT I LEARNED
+  ===================================================== -->
+
+  <section class="edu-section place-section">
+
+    <div class="edu-container">
+
+      <div class="section-label">
+        01 / THE PLACE
+      </div>
+
+
+      <h2 class="big-heading">
+
+        WHERE IT
+        <br>
+        ALL STARTED.
+
+      </h2>
+
+
+      <div class="place-wrapper">
+
+
+        <!-- LEFT -->
+
+        <div class="place-intro">
+
+          I spent my university years at
+          <strong>UiTM Kuala Terengganu</strong>,
+          a place where I learned, experimented,
+          built projects and slowly developed
+          my identity as a software developer.
+
+          <br>
+          <br>
+
+          From classroom assignments to my
+          Final Year Project, this campus became
+          the environment where I turned
+          theoretical knowledge into practical
+          software development experience.
+
+          <span class="place-location">
+            📍 KUALA TERENGGANU, TERENGGANU
+          </span>
+
+        </div>
+
+
+        <!-- RIGHT / MAP -->
+
+        <div class="place-map">
+
+          <iframe src="https://www.google.com/maps?q=Universiti+Teknologi+MARA+Kampus+Kuala+Terengganu&output=embed"
+            loading="lazy">
+          </iframe>
+
+          <span class="place-map-label">
+            UiTM KUALA TERENGGANU ↗
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       02 / THE DEGREE
+       ORIGINAL DESIGN — UNCHANGED
+  ===================================================== -->
+
+  <section class="edu-section">
+
+    <div class="edu-container">
+
+      <div class="section-label">
+        02 / THE DEGREE
+      </div>
+
+
+      <h2 class="big-heading">
+
+        WHAT I
+        <br>
+        STUDIED.
+
+      </h2>
+
+
+      <div class="degree-grid">
+
+
+        <div class="degree-card">
+
+          <small>
+            PROGRAMME
+          </small>
+
+          <h3>
+            Bachelor of
+            Computer Science
+            (Hons.)
+          </h3>
+
+        </div>
+
+
+        <div class="degree-card">
+
+          <small>
+            COURSE CODE
+          </small>
+
+          <h3>
+            CDCS230
+          </h3>
+
+        </div>
+
+
+        <div class="degree-card">
+
+          <small>
+            DURATION
+          </small>
+
+          <h3>
+            2024 — 2026
+          </h3>
+
+        </div>
+
+
+        <div class="degree-card">
+
+          <small>
+            INSTITUTION
+          </small>
+
+          <h3>
+            Universiti Teknologi MARA
+            (UiTM) Chendering
+          </h3>
+
+        </div>
+
+
+        <div class="degree-card">
+
+          <small>
+            FIELD
+          </small>
+
+          <h3>
+            Computer Science
+          </h3>
+
+        </div>
+
+
+        <div class="degree-card">
+
+          <small>
+            FOCUS
+          </small>
+
+          <h3>
+            Software Development,
+            Algorithm & AI
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       03 / WHAT I LEARNED
+  ===================================================== -->
+
+  <section class="edu-section learned-section">
+
+    <div class="edu-container">
+
+
+      <div class="section-label">
+        03 / WHAT I LEARNED
+      </div>
+
+
+      <h2 class="big-heading">
+
+        THE
+        <br>
+        TOOLBOX.
+
+      </h2>
+
+
+      <div class="learned-wrapper">
+
+
+        <!-- LEFT -->
+
+        <div class="learned-intro">
+
+          Throughout my degree, I explored
+          different areas of computer science,
+          from building web applications to
+          designing algorithms and working with
+          <strong>artificial intelligence</strong>.
+
+          <br>
+          <br>
+
+          These subjects shaped the way I
+          approach problems, design systems,
+          and build software that actually works.
+
+        </div>
+
+
+        <!-- RIGHT -->
+
+        <div class="learned-list">
+
+          <span class="learned-item">
+            Dynamic Web Application Development
+          </span>
+
+          <span class="learned-item">
+            Object-Oriented Programming
+          </span>
+
+          <span class="learned-item">
+            Artificial Intelligence Algorithms
+          </span>
+
+          <span class="learned-item">
+            Data Structures
+          </span>
+
+          <span class="learned-item">
+            Algorithm Analysis and Design
+          </span>
+
+          <span class="learned-item">
+            Database Engineering
+          </span>
+
+          <span class="learned-item">
+            Discrete Structures
+          </span>
+
+          <span class="learned-item">
+            Enterprise Programming
+          </span>
+
+          <span class="learned-item">
+            Technology Entrepreneur
+          </span>
+
+          <span class="learned-item">
+            Computer Security
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       04 / PROJECT
+  ===================================================== -->
+
+  <section class="edu-section">
+
+    <div class="edu-container">
+
+
+      <div class="section-label">
+        04 / PROJECT
+      </div>
+
+
+      <h2 class="big-heading">
+
+        SELECTED
+        <br>
+        PROJECT.
+
+      </h2>
+
+
+      <div class="study-timeline">
+
+
+        <!-- CAREER FLOW -->
+
+        <div class="study-year project-item" onclick="openProject('careerflow')">
+
+          <div class="study-year-number">
+            2026
+          </div>
+
+          <div>
+
+            <h3>
+
+              Career Flow
+
+              <span class="project-status">
+                IN PROGRESS · 20%
+              </span>
+
+              <span class="project-arrow">
+                ↗
+              </span>
+
+            </h3>
+
+
+            <p>
+
+              Building a job application tracker
+              for fresh graduates using Next.js,
+              TypeScript, Tailwind CSS,
+              PostgreSQL and Prisma ORM —
+              a deliberate effort to learn beyond
+              Laravel and explore the modern
+              full-stack JavaScript ecosystem.
+
+            </p>
+
+
+            <span class="click-hint">
+              CLICK TO VIEW DETAILS
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- FYP -->
+
+        <div class="study-year project-item" onclick="openProject('fyp')">
+
+          <div class="study-year-number">
+            2026
+          </div>
+
+          <div>
+
+            <h3>
+
+              Deepfake Image Detection
+              using Vision Transformer (FYP)
+
+              <span class="project-arrow">
+                ↗
+              </span>
+
+            </h3>
+
+
+            <p>
+
+              Developed a deepfake image
+              detection system using Vision
+              Transformer (ViT) for my Final
+              Year Project, built with Python
+              and Flask to classify real versus
+              AI-manipulated facial images
+              through deep learning.
+
+            </p>
+
+
+            <span class="click-hint">
+              CLICK TO VIEW DETAILS
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SIMPANTUN -->
+
+        <div class="study-year project-item" onclick="openProject('sim')">
+
+          <div class="study-year-number">
+            2025
+          </div>
+
+          <div>
+
+            <h3>
+
+              SIMPANTUN
+
+              <span class="project-arrow">
+                ↗
+              </span>
+
+            </h3>
+
+
+            <p>
+
+              Developed an AI-powered
+              cross-modal retrieval system
+              to help users explore, understand
+              and appreciate Malay pantun through
+              text and image-based search,
+              preserving literary heritage in a
+              modern, accessible way.
+
+            </p>
+
+
+            <span class="click-hint">
+              CLICK TO VIEW DETAILS
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- IMS -->
+
+        <div class="study-year project-item" onclick="openProject('ims')">
+
+          <div class="study-year-number">
+            2024
+          </div>
+
+          <div>
+
+            <h3>
+
+              Internship Management System (IMS)
+
+              <span class="project-arrow">
+                ↗
+              </span>
+
+            </h3>
+
+
+            <p>
+
+              Developed an Internship Management
+              System using NetBeans and Navicat
+              Database for the Enterprise Programming
+              course, built to manage student
+              applications, company placements,
+              and supervisor records efficiently
+              within an enterprise-level system
+              architecture.
+
+            </p>
+
+
+            <span class="click-hint">
+              CLICK TO VIEW DETAILS
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SEE MORE -->
+      <div class="see-more-projects">
+
+        <a href="project.html">
+
+          <span>
+            SEE MORE PROJECTS
+          </span>
+
+          <strong>
+            ↗
+          </strong>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       PROJECT MODAL
+  ===================================================== -->
+
+  <div class="project-modal" id="projectModal">
+
+    <div class="modal-content">
+
+
+      <button class="modal-close" onclick="closeProject()" aria-label="Close modal">
+        ×
+      </button>
+
+
+      <div class="modal-label" id="modalLabel">
+        PROJECT / 01
+      </div>
+
+
+      <h2 id="modalTitle">
+        Project Title
+      </h2>
+
+
+      <p class="modal-description" id="modalDescription">
+      </p>
+
+
+      <div class="modal-info">
+
+
+        <div class="modal-info-item">
+
+          <small>
+            YEAR
+          </small>
+
+          <strong id="modalYear">
+          </strong>
+
+        </div>
+
+
+        <div class="modal-info-item">
+
+          <small>
+            TYPE
+          </small>
+
+          <strong id="modalType">
+          </strong>
+
+        </div>
+
+
+        <div class="modal-info-item">
+
+          <small>
+            ROLE
+          </small>
+
+          <strong id="modalRole">
+          </strong>
+
+        </div>
+
+
+        <div class="modal-info-item">
+
+          <small>
+            FOCUS
+          </small>
+
+          <strong id="modalFocus">
+          </strong>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="modal-label" style="margin-top: 35px;">
+        TECHNOLOGY / STACK
+      </div>
+
+
+      <div class="modal-tech" id="modalTech">
+      </div>
+
+
+      <div class="modal-label" id="modalProgressLabel" style="margin-top: 35px;">
+        PROGRESS
+      </div>
+
+
+      <div class="modal-progress-bar">
+
+        <div class="modal-progress-fill" id="modalProgressFill">
+        </div>
+
+      </div>
+
+
+      <span class="modal-progress-text" id="modalProgressText">
+      </span>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       05 / MEMORIES
+  ===================================================== -->
+
+  <section class="edu-section memories-section">
+
+    <div class="edu-container">
+
+
+      <div class="section-label">
+        05 / MEMORIES
+      </div>
+
+
+      <h2 class="big-heading">
+
+        MORE THAN
+        <br>
+        A DEGREE.
+
+      </h2>
+
+
+      <div class="memories">
+
+
+        <!-- MEMORY 01 -->
+
+        <div class="memory">
+
+          <img src="friend.jpg" alt="Friends at UiTM">
+
+          <div class="memory-number">
+            01 / 04
+          </div>
+
+          <div class="memory-caption">
+            CAMPUS LIFE
+          </div>
+
+          <span>
+            FRIENDS
+          </span>
+
+        </div>
+
+
+        <!-- MEMORY 02 -->
+
+        <div class="memory">
+
+          <img src="project.jpg" alt="University project">
+
+          <div class="memory-number">
+            02 / 04
+          </div>
+
+          <div class="memory-caption">
+            BUILDING TOGETHER
+          </div>
+
+          <span>
+            PROJECT
+          </span>
+
+        </div>
+
+
+        <!-- MEMORY 03 -->
+
+        <div class="memory">
+
+          <img src="moment.jpg" alt="Campus moment">
+
+          <div class="memory-number">
+            03 / 04
+          </div>
+
+          <div class="memory-caption">
+            EVERYDAY MOMENTS
+          </div>
+
+          <span>
+            CAMPUS
+          </span>
+
+        </div>
+
+
+        <!-- MEMORY 04 -->
+
+        <div class="memory">
+
+          <img src="SULAM.jpeg" alt="University memory">
+
+          <div class="memory-number">
+            04 / 04
+          </div>
+
+          <div class="memory-caption">
+            EVENT DAY
+          </div>
+
+          <span>
+            EVENT
+          </span>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="memory-footer">
+
+        <span>
+          <strong>04</strong>
+          MOMENTS
+        </span>
+
+        <span>
+          KUALA TERENGGANU · 2022—2026
+        </span>
+
+        <span>
+          HOVER TO EXPLORE ↗
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       06 / WHAT'S NEXT
+  ===================================================== -->
+
+  <section class="edu-end">
+
+    <span>
+      06 / WHAT'S NEXT
+    </span>
+
+
+    <h2>
+
+      KEEP
+      <br>
+      BUILDING.
+
+    </h2>
+
+
+    <p>
+
+      The degree was the beginning.
+      Now comes the part where I turn
+      what I learned into things that
+      people can actually use.
+
+    </p>
+
+
+    <a href="index.html#contact">
+
+      LET'S BUILD SOMETHING ↗
+
+    </a>
+
+  </section>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+
+  <script>
+
+    /* =====================================================
+       PROJECT DATA
+    ===================================================== */
+
+    const projectData = {
+
+      careerflow: {
+
+        label: "PROJECT / 01",
+
+        title: "Career Flow",
+
+        year: "2026",
+
+        type: "Web Application",
+
+        role: "Developer",
+
+        focus: "Job Application Tracking",
+
+        progress: 20,
+
+        description:
+          "Career Flow is a job application tracker built for fresh graduates to organise and monitor their job hunt. This project is a deliberate effort to step outside Laravel and learn a modern full-stack JavaScript ecosystem — using Next.js 16 (App Router), TypeScript, Tailwind CSS, PostgreSQL, and Prisma ORM. Currently in progress, with work so far including full environment setup, resolving Prisma v7 breaking changes, and debugging React/Next.js issues such as hooks ordering and authentication persistence.",
+
+        tech: [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "PostgreSQL",
+          "Prisma"
+        ]
+
+      },
+
+
+      fyp: {
+
+        label: "PROJECT / 02",
+
+        title:
+          "Deepfake Image Detection using Vision Transformer",
+
+        year: "2026",
+
+        type:
+          "Web Application / AI Research",
+
+        role:
+          "Developer & Researcher",
+
+        focus:
+          "Deepfake Detection using Deep Learning",
+
+        description:
+          "A Final Year Project focused on detecting deepfake images using Vision Transformer (ViT) architecture. The system analyses facial image patterns to classify real versus manipulated images, built with Python and Flask for the backend and CSS for the interface. This project deepened my understanding of deep learning, computer vision, and deploying AI models into practical, real-world applications.",
+
+        tech: [
+          "Python",
+          "Flask",
+          "Vision Transformer",
+          "Deep Learning"
+        ]
+
+      },
+
+
+      sim: {
+
+        label: "PROJECT / 03",
+
+        title:
+          "SimPantun",
+
+        year: "2025",
+
+        type:
+          "AI / Web Application",
+
+        role:
+          "Developer",
+
+        focus:
+          "Malay Literary Heritage Preservation",
+
+        description:
+          "SimPantun is an AI-powered cross-modal retrieval system designed to help users search, understand, and appreciate Malay pantun. By leveraging language models capable of interpreting emotion, tone, and underlying meaning — beyond simple keyword matching — the system allows users to explore pantun through both text and images, making it easier for teachers, researchers, and students to engage with this literary tradition in a modern, meaningful way.",
+
+        tech: [
+          "AI / NLP",
+          "Cross-Modal Retrieval",
+          "Python"
+        ]
+
+      },
+
+
+      ims: {
+
+        label: "PROJECT / 04",
+
+        title:
+          "Internship Management System",
+
+        year: "2024",
+
+        type:
+          "Web Application",
+
+        role:
+          "Developer",
+
+        focus:
+          "Internship & Placement Management",
+
+        description:
+          "An Internship Management System developed using NetBeans and Navicat Database for the Enterprise Programming course. The system was designed to manage student internship applications, company placements, and supervisor records, strengthening my understanding of enterprise-level system design and database integration.",
+
+        tech: [
+          "Java",
+          "NetBeans",
+          "Navicat",
+          "MySQL"
+        ]
+
+      }
+
+    };
+
+
+    /* =====================================================
+       CUSTOM CURSOR
+    ===================================================== */
+
+    const cursor =
+      document.querySelector(".cursor");
+
+
+    document.addEventListener(
+      "mousemove",
+      function (event) {
+
+        if (!cursor) return;
+
+        cursor.style.left =
+          `${event.clientX}px`;
+
+        cursor.style.top =
+          `${event.clientY}px`;
+
+      }
+    );
+
+
+    document
+      .querySelectorAll(
+        "a, .memory, .degree-card, .learned-item, .project-item, .modal-close"
+      )
+      .forEach(
+        function (element) {
+
+          element.addEventListener(
+            "mouseenter",
+            function () {
+
+              cursor?.classList.add(
+                "active"
+              );
+
+            }
+          );
+
+
+          element.addEventListener(
+            "mouseleave",
+            function () {
+
+              cursor?.classList.remove(
+                "active"
+              );
+
+            }
+          );
+
+        }
+      );
+
+
+    /* =====================================================
+       OPEN PROJECT
+    ===================================================== */
+
+    function openProject(project) {
+
+      const data =
+        projectData[project];
+
+      if (!data) return;
+
+
+      document.getElementById(
+        "modalLabel"
+      ).textContent =
+        data.label;
+
+
+      document.getElementById(
+        "modalTitle"
+      ).textContent =
+        data.title;
+
+
+      document.getElementById(
+        "modalDescription"
+      ).textContent =
+        data.description;
+
+
+      document.getElementById(
+        "modalYear"
+      ).textContent =
+        data.year;
+
+
+      document.getElementById(
+        "modalType"
+      ).textContent =
+        data.type;
+
+
+      document.getElementById(
+        "modalRole"
+      ).textContent =
+        data.role;
+
+
+      document.getElementById(
+        "modalFocus"
+      ).textContent =
+        data.focus;
+
+
+      const techContainer =
+        document.getElementById(
+          "modalTech"
+        );
+
+
+      techContainer.innerHTML =
+        "";
+
+
+      data.tech.forEach(
+        function (technology) {
+
+          const tag =
+            document.createElement(
+              "span"
+            );
+
+          tag.textContent =
+            technology;
+
+          techContainer.appendChild(
+            tag
+          );
+
+        }
+      );
+
+
+      /* =================================================
+         PROGRESS
+      ================================================= */
+
+      const progressLabel =
+        document.getElementById(
+          "modalProgressLabel"
+        );
+
+      const progressBarWrap =
+        document.querySelector(
+          ".modal-progress-bar"
+        );
+
+      const progressFill =
+        document.getElementById(
+          "modalProgressFill"
+        );
+
+      const progressText =
+        document.getElementById(
+          "modalProgressText"
+        );
+
+
+      if (
+        data.progress !== undefined
+      ) {
+
+        progressLabel.style.display =
+          "block";
+
+        progressBarWrap.style.display =
+          "block";
+
+        progressText.style.display =
+          "block";
+
+        progressFill.style.width =
+          data.progress + "%";
+
+        progressText.textContent =
+          data.progress +
+          "% completed — in progress";
+
+      } else {
+
+        progressLabel.style.display =
+          "none";
+
+        progressBarWrap.style.display =
+          "none";
+
+        progressText.style.display =
+          "none";
+
+        progressText.textContent =
+          "";
+
+      }
+
+
+      document
+        .getElementById(
+          "projectModal"
+        )
+        .classList.add("active");
+
+
+      document.body.style.overflow =
+        "hidden";
+
+    }
+
+
+    /* =====================================================
+       CLOSE PROJECT
+    ===================================================== */
+
+    function closeProject() {
+
+      document
+        .getElementById(
+          "projectModal"
+        )
+        .classList.remove(
+          "active"
+        );
+
+
+      document.body.style.overflow =
+        "";
+
+    }
+
+
+    /* =====================================================
+       CLOSE WHEN CLICK OUTSIDE
+    ===================================================== */
+
+    document
+      .getElementById("projectModal")
+      .addEventListener(
+        "click",
+        function (event) {
+
+          if (
+            event.target === this
+          ) {
+
+            closeProject();
+
+          }
+
+        }
+      );
+
+
+    /* =====================================================
+       ESC CLOSE
+    ===================================================== */
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeProject();
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>
